@@ -1,12 +1,9 @@
 {
-  "name": "visionvoice",
+  "name": "visionvoice-server",
   "private": true,
   "version": "1.0.0",
-  "workspaces": ["client", "server"],
-  "scripts": {
-    "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w client\"",
-    "build": "npm run build -w client && npm run build -w server",
-    "start": "npm run start -w server"
-  },
-  "devDependencies": { "concurrently": "^9.1.2" }
+  "type": "module",
+  "scripts": { "dev": "tsx watch src/index.ts", "build": "tsc", "start": "node dist/index.js" },
+  "dependencies": { "cors": "^2.8.5", "dotenv": "^16.4.7", "express": "^4.21.2", "express-rate-limit": "^7.5.0", "multer": "^1.4.5-lts.1", "openai": "^4.77.0", "zod": "^3.24.1" },
+  "devDependencies": { "@types/cors": "^2.8.17", "@types/express": "^5.0.0", "@types/multer": "^1.4.12", "@types/node": "^22.10.5", "tsx": "^4.19.2", "typescript": "~5.7.2" }
 }
